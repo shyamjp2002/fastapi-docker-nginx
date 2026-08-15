@@ -33,11 +33,14 @@ This setup lets you deploy a new version to the inactive color (blue/green), ver
 ├── app/
 │   ├── app.py
 │   ├── main.py
+│   ├── redis_utils.py
 │   └── requirements.txt
 ├── nginx/
 │   ├── nginx.conf
 │   └── upstream.conf
 ├── scripts/
+│   ├── lib/
+│   │   └── common.sh
 │   └── deploy.sh
 ├── Dockerfile
 ├── docker-compose.yml
@@ -123,7 +126,7 @@ uvicorn app:app --host 0.0.0.0 --port 8000 --reload
 - Swagger UI: `http://localhost:8000/docs`
 - ReDoc: `http://localhost:8000/redoc`
 
-Important note: in local mode, the Redis host in `app/app.py` is `redis` (Docker service name).  
+Important note: in local mode, the Redis host in `app/redis_utils.py` is `redis` (Docker service name).  
 If you run Redis directly on your machine, change it to `localhost` or your Redis host.
 
 ## Blue-Green Deployment Script
