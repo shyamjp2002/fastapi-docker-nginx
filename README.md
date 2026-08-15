@@ -126,6 +126,18 @@ uvicorn app:app --host 0.0.0.0 --port 8000 --reload
 Important note: in local mode, the Redis host in `app/app.py` is `redis` (Docker service name).  
 If you run Redis directly on your machine, change it to `localhost` or your Redis host.
 
+## Tests
+
+Install the dev dependencies and run the suite from the project root:
+
+```bash
+pip install -r app/requirements-dev.txt
+pytest
+```
+
+`pytest.ini` enables coverage reporting for `app/`. Redis is faked (`fakeredis`), so no
+running Redis or Docker is required.
+
 ## Blue-Green Deployment Script
 
 The deployment script (`scripts/deploy.sh`) performs a safe rollout:
