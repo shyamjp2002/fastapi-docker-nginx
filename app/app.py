@@ -1,17 +1,9 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-import redis
+
+from redis_utils import error_response, redis_client, redis_health
 
 app = FastAPI()
-
-# Redis connection
-redis_client = redis.Redis(
-    host="redis",
-    port=6379,
-    decode_responses=True,
-    socket_connect_timeout=5,
-    socket_timeout=5
-)
 
 origins = ["*"]
 
@@ -30,21 +22,15 @@ async def test():
         redis_client.set("message", "Hello World!")
         value = redis_client.get("message")
         return {"message": value}
-    except Exception as e:
-        return {"error": str(e)}
+    except Exception as exc:
+        return error_response(exc)
+
 
 @app.get("/api/health")
 async def health():
-    try:
-        redis_client.ping()
-        return {"status": "ok"}
-    except Exception as e:
-        return {"status": "error", "error": str(e)}
+    return redis_health()
+
 
 @app.get("/api/redis/health")
-async def health():
-    try:
-        redis_client.ping()
-        return {"status": "ok"}
-    except Exception as e:
-        return {"status": "error", "error": str(e)}
+async def redis_health_endpoint():
+    return redis_health()

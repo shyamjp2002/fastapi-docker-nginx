@@ -1,5 +1,16 @@
 version: "3.8"
 
+x-fastapi-service: &fastapi-service
+  image: ${FASTAPI_IMAGE}
+  expose:
+    - "8080"
+  depends_on:
+    redis:
+      condition: service_healthy
+  restart: unless-stopped
+  networks:
+    - app_network
+
 services:
 
   nginx:
@@ -15,28 +26,12 @@ services:
       - app_network
 
   fastapi_blue:
-    image: ${FASTAPI_IMAGE}
+    <<: *fastapi-service
     container_name: fastapi_blue
-    expose:
-      - "8080"
-    depends_on:
-      redis:
-        condition: service_healthy
-    restart: unless-stopped
-    networks:
-      - app_network
 
   fastapi_green:
-    image: ${FASTAPI_IMAGE}
+    <<: *fastapi-service
     container_name: fastapi_green
-    expose:
-      - "8080"
-    depends_on:
-      redis:
-        condition: service_healthy
-    restart: unless-stopped
-    networks:
-      - app_network
 
   redis:
     image: redis:7
